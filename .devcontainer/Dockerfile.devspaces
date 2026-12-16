@@ -237,3 +237,10 @@ ENV HOME=/home/user
 WORKDIR /projects
 
 USER 1001
+
+# Idle until stopped. Without this the image inherits the base image's CMD,
+# which prints a usage banner and exits, so a workspace that starts it with
+# no command (Dev Spaces does) has nothing for the editor to attach to, and
+# the editor's postStart hook times out. Commands passed to `podman run`
+# still replace it.
+CMD ["sleep", "infinity"]
